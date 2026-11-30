@@ -14,11 +14,12 @@ namespace Cart315.FirstPerson
         public Vector2 LookInput { get; private set; }
         public bool SprintInput { get; private set; }
         public event Action OnJumpPressed;
+        public event Action OnInteractPressed;
         public bool HasControl => CursorCapture.IsCaptured;
         internal ICursorCapture CursorCapture { get; set; } = new UnityCursorCapture();
 
         private InputActionAsset _runtimeActions;
-        private InputAction _move, _look, _sprint, _jump, _capture, _release;
+        private InputAction _move, _look, _sprint, _jump, _interact, _capture, _release;
         private bool _hadControl;
 
         private void Awake()
@@ -34,6 +35,7 @@ namespace Cart315.FirstPerson
             _look = _runtimeActions.FindAction("Player/Look", true);
             _sprint = _runtimeActions.FindAction("Player/Sprint", true);
             _jump = _runtimeActions.FindAction("Player/Jump", true);
+            _interact = _runtimeActions.FindAction("Player/Interact", true);
             _capture = _runtimeActions.FindAction("Player/CaptureCursor", true);
             _release = _runtimeActions.FindAction("Player/ReleaseCursor", true);
         }
@@ -67,6 +69,7 @@ namespace Cart315.FirstPerson
             LookInput = _look.ReadValue<Vector2>();
             SprintInput = _sprint.IsPressed();
             if (_jump.WasPressedThisFrame()) OnJumpPressed?.Invoke();
+            if (_interact.WasPressedThisFrame()) OnInteractPressed?.Invoke();
         }
 
         public void ReleaseCursor()

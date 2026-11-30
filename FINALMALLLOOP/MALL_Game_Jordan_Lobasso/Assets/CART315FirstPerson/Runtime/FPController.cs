@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace Cart315.FirstPerson
@@ -45,6 +46,10 @@ namespace Cart315.FirstPerson
 
         [Tooltip("How far the camera can look up and down, in degrees")]
         [SerializeField][Range(0, 90)] private float _maxCameraY = 90f;
+
+        [Header("Interaction")]
+        [Tooltip("Maximum distance for interacting with a stain")]
+        [SerializeField][Min(0.1f)] private float _stainInteractionDistance = 3f;
         #endregion
 
         #region Events
@@ -85,6 +90,7 @@ namespace Cart315.FirstPerson
         #region Local Fields
         private FPInputManager _input;
         private CharacterController _controller;
+        private Camera _playerCamera;
         private Vector3 _moveDirection;
         private Vector3 _lastMoveDirection;
         private Vector2 _lookDirection;
@@ -95,6 +101,7 @@ namespace Cart315.FirstPerson
         private bool _isSliding;
         private bool _didSphereCast;
         private RaycastHit _slopeHit;
+        private readonly HashSet<Collider> _resetStainContacts = new HashSet<Collider>();
         #endregion
 
         #region MonoBehaviour Methods
@@ -102,6 +109,12 @@ namespace Cart315.FirstPerson
         {
             _controller = GetComponent<CharacterController>();
             _input = GetComponent<FPInputManager>();
+            _playerCamera = _cameraHolderTransform != null ? _cameraHolderTransform.GetComponentInChildren<Camera>() : null;
+        }
+
+        private void OnEnable()
+        {
+            if (_input != null) _input.OnInteractPressed += InteractWithStain;
         }
 
         private void Start()
@@ -118,6 +131,8 @@ namespace Cart315.FirstPerson
 
         private void Update()
         {
+            _resetStainContacts.RemoveWhere(
+                collider => collider == null || !_controller.bounds.Intersects(collider.bounds));
             _input.ReadInput();
             Vector3 previousPosition = transform.position;
             SlopeCheck();           // Slope Check and logic
@@ -131,9 +146,11 @@ namespace Cart315.FirstPerson
 
         private void OnDisable()
         {
+            if (_input != null) _input.OnInteractPressed -= InteractWithStain;
             GroundDistanceThisFrame = 0;
             Velocity = Vector3.zero;
             _lastMoveDirection = Vector3.zero;
+            _resetStainContacts.Clear();
             if (_input != null) _input.ReleaseCursor();
         }
 
@@ -144,6 +161,62 @@ namespace Cart315.FirstPerson
         #endregion
 
         #region Private Methods
+
+        private void InteractWithStain()
+        {
+            if (_playerCamera == null)
+            {
+                Debug.LogError("The player's Camera Holder Transform must contain a camera to interact with stains.", this);
+                return;
+            }
+
+            if (Physics.Raycast(_playerCamera.transform.position, _playerCamera.transform.forward, out RaycastHit hit,
+                    _stainInteractionDistance, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore))
+            {
+                Stain_system stain = hit.collider.GetComponentInParent<Stain_system>();
+                IStainInteraction interaction = hit.collider.GetComponentInParent<IStainInteraction>();
+                if (stain != null && interaction != null && stain.RecordInteraction())
+                {
+                    interaction.Interact(this);
+                    Debug.Log($"Player interacted with stain '{stain.name}' at {stain.InteractionTime:F2}s.", stain);
+                }
+            }
+        }
+
+        private void OnControllerColliderHit(ControllerColliderHit hit)
+        {
+            Stain_system stain = hit.collider.GetComponentInParent<Stain_system>();
+            if (stain != null &&
+                (stain.TryGetComponent(out bad_stain _) || stain.TryGetComponent(out Evil_stain _)) &&
+                _resetStainContacts.Add(hit.collider))
+            {
+                Stain_system.ResetProgress();
+            }
+        }
+
+        public void TeleportTo(Transform destination)
+        {
+            if (destination == null)
+            {
+                Debug.LogError("A destination is required to teleport the player.", this);
+                return;
+            }
+
+            TeleportTo(destination.position, destination.rotation);
+        }
+
+        public void TeleportTo(Vector3 position, Quaternion rotation)
+        {
+            bool controllerWasEnabled = _controller.enabled;
+            _controller.enabled = false;
+            transform.SetPositionAndRotation(position, rotation);
+            _controller.enabled = controllerWasEnabled;
+            _lookDirection.x = rotation.eulerAngles.y;
+            _isJumping = false;
+            Velocity = Vector3.zero;
+            _lastMoveDirection = Vector3.zero;
+            GroundDistanceThisFrame = 0f;
+        }
 
         /// <summary>
         /// Updates player's look direction

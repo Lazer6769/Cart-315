@@ -99,6 +99,15 @@
           "groups": "Keyboard&Mouse",
           "isPartOfComposite": false,
           "name": "",
+          "id": "01220ef5-4179-4cec-a7d4-1893abbd9361",
+          "action": "Interact",
+          "path": "<Keyboard>/e",
+          "isComposite": false
+        },
+        {
+          "groups": "Keyboard&Mouse",
+          "isPartOfComposite": false,
+          "name": "",
           "id": "2e1c1c3e-8519-4992-bdad-9051c04f65ed",
           "action": "CaptureCursor",
           "path": "<Mouse>/leftButton",
@@ -146,6 +155,15 @@
           "processors": "",
           "name": "Jump",
           "id": "1a6c2e01-ef2b-4da8-9c13-7540528e8ee3",
+          "interactions": "",
+          "type": "Button",
+          "expectedControlType": "Button",
+          "initialStateCheck": false
+        },
+        {
+          "processors": "",
+          "name": "Interact",
+          "id": "f82f540b-36d8-4efb-9ff4-917f0c4bd27a",
           "interactions": "",
           "type": "Button",
           "expectedControlType": "Button",
