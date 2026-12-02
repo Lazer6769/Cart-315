@@ -49,7 +49,7 @@ namespace Cart315.FirstPerson
             if (!isActiveAndEnabled || _runtimeActions == null) return;
 
             if (_release.WasPressedThisFrame()) ReleaseCursor();
-            else if (_capture.WasPressedThisFrame() && CursorCapture.IsFocused)
+            else if (Time.timeScale > 0f && _capture.WasPressedThisFrame() && CursorCapture.IsFocused)
             {
                 CursorCapture.Capture();
             }

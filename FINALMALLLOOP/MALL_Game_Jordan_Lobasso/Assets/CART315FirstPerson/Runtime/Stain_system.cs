@@ -42,6 +42,7 @@ namespace Cart315.FirstPerson
         public static event Action<int> OnCleanedStainCountChanged;
         public static event Action OnGameWon;
         public static event Action OnTimerResetRequested;
+        public static event Action OnPlayerResetRequested;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void ResetRuntimeState()
@@ -55,21 +56,29 @@ namespace Cart315.FirstPerson
             OnCleanedStainCountChanged = null;
             OnGameWon = null;
             OnTimerResetRequested = null;
+            OnPlayerResetRequested = null;
         }
 
         public float AppearanceTime { get; private set; }
+        public float LastEvilReversionCheckTime { get; private set; }
         public float InteractionTime { get; private set; } = -1f;
         public bool HasBeenInteractedWith { get; private set; }
 
         private void OnEnable()
         {
             AppearanceTime = Time.time;
+            LastEvilReversionCheckTime = AppearanceTime;
             InteractionTime = -1f;
             HasBeenInteractedWith = false;
             if (!ActiveStainsInternal.Contains(this))
                 ActiveStainsInternal.Add(this);
             OnStainAppeared?.Invoke(this);
             OnRemainingStainsChanged?.Invoke(RemainingStainsToClean);
+        }
+
+        public void RecordEvilReversionCheck()
+        {
+            LastEvilReversionCheckTime = Time.time;
         }
 
         private void OnDisable()
@@ -97,9 +106,27 @@ namespace Cart315.FirstPerson
             OnRegularStainCleaned?.Invoke(stain);
             if (CleanedStainCount != previousCount)
                 OnCleanedStainCountChanged?.Invoke(CleanedStainCount);
-            if (previousCount < StainsRequiredToEscape && CanEscape)
-                OnGameWon?.Invoke();
             OnRemainingStainsChanged?.Invoke(RemainingStainsToClean);
+        }
+
+        public static void RequestGameWon()
+        {
+            if (CanEscape)
+                OnGameWon?.Invoke();
+        }
+
+        public static void RemoveOtherNonRegularStains(Stain_system interactedStain)
+        {
+            Stain_system[] stains = ActiveStainsInternal.ToArray();
+            foreach (Stain_system stain in stains)
+            {
+                if (stain == null ||
+                    stain == interactedStain ||
+                    stain.TryGetComponent(out regular_stain _))
+                    continue;
+
+                Destroy(stain.gameObject);
+            }
         }
 
         public static void ResetProgress()
@@ -113,5 +140,7 @@ namespace Cart315.FirstPerson
         }
 
         public static void RequestTimerReset() => OnTimerResetRequested?.Invoke();
+
+        public static void RequestPlayerReset() => OnPlayerResetRequested?.Invoke();
     }
 }

@@ -16,9 +16,9 @@
 | --- | --- |
 | FP Controller | Movement Speed (metres/second), Acceleration, Mouse Sensitivity, Max Camera Y (look limit). |
 | FP Sprinting | Speed Multiplier (default 1.5 × walking speed). Uncheck the component to disable sprint. |
-| FP Jumping | Jump Height (metres). Uncheck the component to disable jump. |
+| FP Jumping | Jump Height (metres); jump and landing audio sources are assigned on the player prefab. Uncheck the component to disable jump. |
 | FP Head Bobbing | Enable Head Bob, Intensity (metres), Frequency. Turn it off for a steady camera. |
-| FP Footsteps | Sounds: drag your own audio clips into the list. Empty means silent. Step Distance sets metres between steps; Volume sets loudness. Uncheck to disable. |
+| FP Footsteps | The player prefab includes left- and right-footstep clips; replace either clip to customize. Step Distance sets metres between steps; Volume sets loudness. Uncheck to disable. |
 | Character Controller | Step Offset (default 0.3 m), Slope Limit (45°). Start with the supplied values. |
 
 Edit key bindings by double-clicking `Input/CART315Controls.inputactions`, selecting **Player**, changing a binding, and saving the asset. Keep the action names. No generated C# class, Player Input component, or event wiring is needed.
@@ -28,7 +28,7 @@ Edit key bindings by double-clicking `Input/CART315Controls.inputactions`, selec
 - **No control:** click the Game view; check Input System is active and the FP Input Manager's Actions field is assigned. Escape intentionally stops input.
 - **Falling through:** add a Collider to the ground, uncheck Is Trigger, and spawn above it. Keep the ground off Ignore Raycast.
 - **Camera/audio warnings:** keep only one active camera and Audio Listener for this player.
-- **No footsteps:** add valid clips to Sounds, enable FP Footsteps and the Audio Source, and check Game view audio isn't muted. Steps occur only after travelling on the ground. Holding W against a wall is silent.
+- **No footsteps:** ensure both footstep clips are assigned, enable FP Footsteps and the Audio Source, and check Game view audio isn't muted. Steps occur only after travelling on the ground. Holding W against a wall is silent.
 - **Motion discomfort:** turn off head bob, then adjust sensitivity and the child Player Camera's Field of View.
 
 ## Share your prototype

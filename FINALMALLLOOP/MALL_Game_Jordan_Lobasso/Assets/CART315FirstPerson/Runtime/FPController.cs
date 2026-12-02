@@ -91,6 +91,7 @@ namespace Cart315.FirstPerson
         private FPInputManager _input;
         private CharacterController _controller;
         private Camera _playerCamera;
+        private GUIStyle _stainPromptStyle;
         private Vector3 _moveDirection;
         private Vector3 _lastMoveDirection;
         private Vector2 _lookDirection;
@@ -158,6 +159,43 @@ namespace Cart315.FirstPerson
         {
             UpdateCamera();
         }
+
+        private void OnGUI()
+        {
+            if (Time.timeScale <= 0f ||
+                _input == null ||
+                !_input.HasControl ||
+                !TryGetLookedAtStain(out Stain_system stain, out _))
+                return;
+
+            Vector3 screenPosition = _playerCamera.WorldToScreenPoint(stain.transform.position + Vector3.up * 0.5f);
+            if (screenPosition.z <= 0f)
+                return;
+
+            const float promptWidth = 240f;
+            const float promptHeight = 48f;
+            Rect promptRect = new Rect(
+                Mathf.Clamp(screenPosition.x - promptWidth * 0.5f, 8f, Screen.width - promptWidth - 8f),
+                Mathf.Clamp(Screen.height - screenPosition.y - promptHeight - 12f, 8f, Screen.height - promptHeight - 8f),
+                promptWidth,
+                promptHeight);
+
+            if (_stainPromptStyle == null)
+            {
+                _stainPromptStyle = new GUIStyle(GUI.skin.box)
+                {
+                    alignment = TextAnchor.MiddleCenter,
+                    fontSize = Mathf.Clamp(Screen.height / 40, 18, 30),
+                    fontStyle = FontStyle.Bold
+                };
+                _stainPromptStyle.normal.textColor = Color.white;
+            }
+
+            Color previousColor = GUI.color;
+            GUI.color = new Color(0f, 0f, 0f, 0.8f);
+            GUI.Box(promptRect, "Press F to clean stain", _stainPromptStyle);
+            GUI.color = previousColor;
+        }
         #endregion
 
         #region Private Methods
@@ -170,24 +208,35 @@ namespace Cart315.FirstPerson
                 return;
             }
 
-            if (Physics.Raycast(_playerCamera.transform.position, _playerCamera.transform.forward, out RaycastHit hit,
-                    _stainInteractionDistance, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore))
+            if (TryGetLookedAtStain(out Stain_system stain, out IStainInteraction interaction) &&
+                stain.RecordInteraction())
             {
-                Stain_system stain = hit.collider.GetComponentInParent<Stain_system>();
-                IStainInteraction interaction = hit.collider.GetComponentInParent<IStainInteraction>();
-                if (stain != null && interaction != null && stain.RecordInteraction())
-                {
-                    interaction.Interact(this);
-                    Debug.Log($"Player interacted with stain '{stain.name}' at {stain.InteractionTime:F2}s.", stain);
-                }
+                interaction.Interact(this);
+                Debug.Log($"Player interacted with stain '{stain.name}' at {stain.InteractionTime:F2}s.", stain);
             }
+        }
+
+        private bool TryGetLookedAtStain(out Stain_system stain, out IStainInteraction interaction)
+        {
+            stain = null;
+            interaction = null;
+            if (_playerCamera == null ||
+                !Physics.Raycast(_playerCamera.transform.position, _playerCamera.transform.forward, out RaycastHit hit,
+                    _stainInteractionDistance, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore))
+                return false;
+
+            stain = hit.collider.GetComponentInParent<Stain_system>();
+            interaction = hit.collider.GetComponentInParent<IStainInteraction>();
+            return stain != null && interaction != null;
         }
 
         private void OnControllerColliderHit(ControllerColliderHit hit)
         {
             Stain_system stain = hit.collider.GetComponentInParent<Stain_system>();
             if (stain != null &&
-                (stain.TryGetComponent(out bad_stain _) || stain.TryGetComponent(out Evil_stain _)) &&
+                (stain.TryGetComponent(out bad_stain _) ||
+                 stain.TryGetComponent(out other_stain _) ||
+                 stain.TryGetComponent(out Evil_stain _)) &&
                 _resetStainContacts.Add(hit.collider))
             {
                 Stain_system.ResetProgress();
@@ -205,7 +254,7 @@ namespace Cart315.FirstPerson
             TeleportTo(destination.position, destination.rotation);
         }
 
-        public void TeleportTo(Vector3 position, Quaternion rotation)
+        public void TeleportTo(Vector3 position, Quaternion rotation, bool playRespawnSound = true)
         {
             bool controllerWasEnabled = _controller.enabled;
             _controller.enabled = false;
@@ -216,6 +265,8 @@ namespace Cart315.FirstPerson
             Velocity = Vector3.zero;
             _lastMoveDirection = Vector3.zero;
             GroundDistanceThisFrame = 0f;
+            if (playRespawnSound)
+                Stain_system.RequestPlayerReset();
         }
 
         /// <summary>

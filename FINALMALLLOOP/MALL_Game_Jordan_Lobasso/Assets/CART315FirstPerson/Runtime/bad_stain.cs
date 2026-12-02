@@ -5,16 +5,10 @@ namespace Cart315.FirstPerson
     [DisallowMultipleComponent]
     public class bad_stain : MonoBehaviour, IStainInteraction
     {
-        [SerializeField][Min(0.1f)] private float _lifetimeSeconds = 15f;
-
-        private void OnEnable()
-        {
-            Destroy(gameObject, _lifetimeSeconds);
-        }
-
         public void Interact(FPController player)
         {
             Stain_system.ResetProgress();
+            Stain_system.RemoveOtherNonRegularStains(GetComponent<Stain_system>());
 
             GameObject entrance = GameObject.Find("Entrance");
             if (entrance == null)

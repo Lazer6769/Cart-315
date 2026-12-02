@@ -21,6 +21,8 @@ namespace Cart315.FirstPerson
             Scene activeScene = SceneManager.GetActiveScene();
             if (activeScene.buildIndex >= 0)
             {
+                Stain_system.RequestPlayerReset();
+                MainMenu.ShowMainMenu();
                 SceneManager.LoadScene(activeScene.buildIndex);
                 return;
             }
@@ -28,6 +30,8 @@ namespace Cart315.FirstPerson
 #if UNITY_EDITOR
             if (!string.IsNullOrEmpty(activeScene.path))
             {
+                Stain_system.RequestPlayerReset();
+                MainMenu.ShowMainMenu();
                 EditorSceneManager.LoadSceneInPlayMode(
                     activeScene.path,
                     new LoadSceneParameters(LoadSceneMode.Single));

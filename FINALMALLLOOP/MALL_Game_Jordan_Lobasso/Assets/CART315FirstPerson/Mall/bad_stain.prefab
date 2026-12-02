@@ -137,5 +137,4 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b40a6d6327ddaa34f9674e56bb2b62d7, type: 3}
   m_Name:
-  _lifetimeSeconds: 15
   m_EditorClassIdentifier: Cart315.FirstPerson::Cart315.FirstPerson.bad_stain

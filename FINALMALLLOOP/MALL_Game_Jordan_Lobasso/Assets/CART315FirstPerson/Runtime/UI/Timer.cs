@@ -9,6 +9,9 @@ namespace Cart315.FirstPerson
         private const float SecondsPerInGameHour = 60f;
         private const int GameHoursUntilReset = 6;
 
+        [SerializeField] private AudioClip _failedResetSound;
+        [SerializeField] private AudioClip _respawnSound;
+
         private Text _clockText;
         private GameObject _canvasObject;
         private FPController _player;
@@ -83,11 +86,16 @@ namespace Cart315.FirstPerson
 
             _startingPosition = _player.transform.position;
             _startingRotation = _player.transform.rotation;
+            if (_failedResetSound == null)
+                Debug.LogError("Assign the sound to play when the player resets at 6:00 AM.", this);
+            if (_respawnSound == null)
+                Debug.LogError("Assign the sound to play when the player resets for another reason.", this);
         }
 
         private void OnEnable()
         {
             Stain_system.OnTimerResetRequested += ResetClock;
+            Stain_system.OnPlayerResetRequested += PlayRespawnSound;
         }
 
         private void Update()
@@ -103,7 +111,9 @@ namespace Cart315.FirstPerson
                 {
                     _elapsedSeconds = 0f;
                     Stain_system.ResetProgress();
-                    _player.TeleportTo(_startingPosition, _startingRotation);
+                    _player.TeleportTo(_startingPosition, _startingRotation, false);
+                    if (_failedResetSound != null)
+                        AudioSource.PlayClipAtPoint(_failedResetSound, _startingPosition);
                 }
                 else
                 {
@@ -118,6 +128,7 @@ namespace Cart315.FirstPerson
         private void OnDisable()
         {
             Stain_system.OnTimerResetRequested -= ResetClock;
+            Stain_system.OnPlayerResetRequested -= PlayRespawnSound;
         }
 
         private void OnDestroy()
@@ -131,6 +142,22 @@ namespace Cart315.FirstPerson
             _elapsedSeconds = 0f;
             _stoppedAtSixAm = false;
             UpdateClockText();
+        }
+
+        private void PlayRespawnSound()
+        {
+            if (_respawnSound == null)
+                return;
+
+            GameObject soundObject = new GameObject("Player Respawn Sound");
+            DontDestroyOnLoad(soundObject);
+            AudioSource audioSource = soundObject.AddComponent<AudioSource>();
+            audioSource.clip = _respawnSound;
+            audioSource.playOnAwake = false;
+            audioSource.spatialBlend = 0f;
+            audioSource.ignoreListenerPause = true;
+            audioSource.Play();
+            Destroy(soundObject, _respawnSound.length);
         }
 
         private void UpdateClockText()

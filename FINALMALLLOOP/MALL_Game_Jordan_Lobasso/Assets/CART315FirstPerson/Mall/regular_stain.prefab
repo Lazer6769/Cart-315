@@ -138,3 +138,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 87f5ca10c5c4bd74492fd1dcb958dbde, type: 3}
   m_Name:
   m_EditorClassIdentifier: Cart315.FirstPerson::Cart315.FirstPerson.regular_stain
+  _cleanSound: {fileID: 8300000, guid: c0235100ed1adc848b2d01ef552f6610, type: 3}

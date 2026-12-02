@@ -9,8 +9,14 @@ namespace Cart315.FirstPerson
         private void OnTriggerEnter(Collider other)
         {
             FPController player = other.GetComponentInParent<FPController>();
-            if (player == null || Stain_system.CanEscape)
+            if (player == null)
                 return;
+
+            if (Stain_system.CanEscape)
+            {
+                Stain_system.RequestGameWon();
+                return;
+            }
 
             Stain_system.ResetProgress();
 

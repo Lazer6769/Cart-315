@@ -2,9 +2,11 @@ using UnityEngine;
 
 namespace Cart315.FirstPerson
 {
-    [RequireComponent(typeof(FPController))]
+    [RequireComponent(typeof(FPController), typeof(AudioSource))]
     public class FPJumping : MonoBehaviour
     {
+        private const float JumpVolumeScale = 1.1f;
+
         [Header("Jumping")]
 
         [Tooltip("Desired jump height")]
@@ -16,9 +18,14 @@ namespace Cart315.FirstPerson
         [Tooltip("Jump grace time to allow jumping even after not being grounded")]
         [SerializeField] float _jumpGroundGraceTime = 0.2f;
 
+        [Header("Audio")]
+        [SerializeField] private AudioSource _jumpAudioSource;
+        [SerializeField] private AudioSource _landingAudioSource;
+
         private FPController _player;
         private FPInputManager _input;
         private bool _tryingToJump;
+        private bool _wasAirborne;
         private float _lastJumpPressTime = float.NegativeInfinity;     // Not 0, otherwise the buffer would trigger a jump right at the start
         private float _lastGroundedTime = float.NegativeInfinity;
 
@@ -26,6 +33,12 @@ namespace Cart315.FirstPerson
         {
             _player = GetComponent<FPController>();
             _input = GetComponent<FPInputManager>();
+
+            AudioSource fallbackAudioSource = GetComponent<AudioSource>();
+            if (_jumpAudioSource == null)
+                _jumpAudioSource = fallbackAudioSource;
+            if (_landingAudioSource == null)
+                _landingAudioSource = fallbackAudioSource;
         }
 
         private void OnEnable()
@@ -43,6 +56,7 @@ namespace Cart315.FirstPerson
             _lastGroundedTime = float.NegativeInfinity;
             _lastJumpPressTime = float.NegativeInfinity;
             _tryingToJump = false;
+            _wasAirborne = false;
         }
 
         /// <summary>
@@ -52,7 +66,16 @@ namespace Cart315.FirstPerson
         /// <param name="isGrounded"></param>
         private void OnGroundStateChange(bool isGrounded)
         {
-            if (!isGrounded) _lastGroundedTime = Time.time;
+            if (!isGrounded)
+            {
+                _lastGroundedTime = Time.time;
+                _wasAirborne = true;
+            }
+            else if (_wasAirborne)
+            {
+                _landingAudioSource.Play();
+                _wasAirborne = false;
+            }
         }
 
         /// <summary>
@@ -102,6 +125,7 @@ namespace Cart315.FirstPerson
             {
                 _player.Velocity.y = Mathf.Sqrt(-2 * Physics.gravity.y * _player.GravityMultiplier * _jumpHeight);
                 _player.IsJumping = true;
+                _jumpAudioSource.PlayOneShot(_jumpAudioSource.clip, JumpVolumeScale);
                 _lastJumpPressTime = float.NegativeInfinity;      // Consume the buffered press so it can't trigger a second jump
             }
             _tryingToJump = false;

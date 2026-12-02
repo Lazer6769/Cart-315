@@ -15,9 +15,9 @@ RenderSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 10
   m_Fog: 0
-  m_FogColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
+  m_FogColor: {r: 0, g: 0, b: 0, a: 1}
   m_FogMode: 3
-  m_FogDensity: 0.01
+  m_FogDensity: 0.08
   m_LinearFogStart: 0
   m_LinearFogEnd: 300
   m_AmbientSkyColor: {r: 0.212, g: 0.227, b: 0.259, a: 1}
@@ -26,7 +26,7 @@ RenderSettings:
   m_AmbientIntensity: 1
   m_AmbientMode: 0
   m_SubtractiveShadowColor: {r: 0.42, g: 0.478, b: 0.627, a: 1}
-  m_SkyboxMaterial: {fileID: 10304, guid: 0000000000000000f000000000000000, type: 0}
+  m_SkyboxMaterial: {fileID: 2100000, guid: 1d9f5fbd9a65c37459a16528be163f24, type: 2}
   m_HaloStrength: 0.5
   m_FlareStrength: 1
   m_FlareFadeSpeed: 3
@@ -1583,6 +1583,9 @@ GameObject:
   - component: {fileID: 635982771234567891}
   - component: {fileID: 635982771234567892}
   - component: {fileID: 635982771234567893}
+  - component: {fileID: 635982771234567894}
+  - component: {fileID: 635982771234567895}
+  - component: {fileID: 635982771234567896}
   m_Layer: 0
   m_Name: mall
   m_TagString: Untagged
@@ -5967,7 +5970,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1372339210156492926, guid: 92efd63b18b726040a8e16e8643afde0, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1.53
+      value: 0.566
       objectReference: {fileID: 0}
     - target: {fileID: 1372339210156492926, guid: 92efd63b18b726040a8e16e8643afde0, type: 3}
       propertyPath: m_LocalPosition.z
@@ -11745,7 +11748,7 @@ AudioSource:
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: 7db6c5ca9ed659d49907f5e38cc6892d, type: 3}
   m_PlayOnAwake: 1
-  m_Volume: 1
+  m_Volume: 0.75
   m_Pitch: 1
   Loop: 1
   Mute: 0
@@ -11789,7 +11792,7 @@ AudioSource:
     m_Curve:
     - serializedVersion: 3
       time: 0
-      value: 0
+      value: 1
       inSlope: 0
       outSlope: 0
       tangentMode: 0
@@ -22855,6 +22858,135 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1901719438}
   m_Mesh: {fileID: -1716842359454501035, guid: 913cc887b3cd72f49aff289c071ea0fc, type: 3}
+--- !u!1 &1918897538
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1918897540}
+  - component: {fileID: 1918897539}
+  m_Layer: 0
+  m_Name: Audio Source (2)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!82 &1918897539
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1918897538}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 8300000, guid: cfb615df5a111e44787560b10449699b, type: 3}
+  m_PlayOnAwake: 1
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 1
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 25
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+--- !u!4 &1918897540
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1918897538}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 5.61, y: 8.57, z: -10.56}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1926091742
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -26333,15 +26465,18 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Cart315.FirstPerson::Cart315.FirstPerson.StainSpawner
   _spawnY: 0.5000035
-  _regularStainWeight: 5
+  _regularStainWeight: 10
+  _otherStainWeight: 5
   _badStainWeight: 2
   _evilStainWeight: 1
   _maxActiveStains: 8
   _minSpawnIntervalSeconds: 5
   _maxSpawnIntervalSeconds: 10
+  _degradationIntervalSeconds: 30
   _regularStainPrefab: {fileID: 1581016260202693365, guid: 4d7237635eac1d64b9190ff73f1a93c0, type: 3}
   _badStainPrefab: {fileID: 1581016260202693365, guid: a26e103b641393740b68b0a8a870d2cd, type: 3}
   _evilStainPrefab: {fileID: 1581016260202693365, guid: ba013fb1a935cf64d847e28ce2e21fcb, type: 3}
+  _otherStainPrefab: {fileID: 1581016260202693365, guid: 7beaefc04e327894ca6505a94ffa0c1a, type: 3}
 --- !u!114 &635982771234567891
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -26366,6 +26501,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ffd65ae8eb313ed4d96edbd1441baccd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Cart315.FirstPerson::Cart315.FirstPerson.Win_screen
+  _winSound: {fileID: 8300000, guid: 1cec5ad33ff183542b31366a2eaf9b06, type: 3}
 --- !u!114 &635982771234567893
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -26378,6 +26514,53 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e2af168f6d6b7ec4690c046856a7698e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Cart315.FirstPerson::Cart315.FirstPerson.Timer
+  _failedResetSound: {fileID: 8300000, guid: 65e4079c73227dd4794ed8990cc9e1ce, type: 3}
+  _respawnSound: {fileID: 8300000, guid: 65e4079c73227dd4794ed8990cc9e1ce, type: 3}
+--- !u!114 &635982771234567894
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 116979746}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5d7d77d1c6ba7de4983e182883138900, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Cart315.FirstPerson::Cart315.FirstPerson.MOP
+  _broomImage: {fileID: 2800000, guid: 58380f4ced5093440bd92e4d41d3fc2c, type: 3}
+--- !u!114 &635982771234567895
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 116979746}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aacc265d82b04224daeef182e18d9dd3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Cart315.FirstPerson::Cart315.FirstPerson.Ipod
+  _ipodImage: {fileID: 2800000, guid: ca4935f4c2f8adb449e2b687cc5d5f5b, type: 3}
+--- !u!114 &635982771234567896
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 116979746}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7f0b41d7314211b43b9b76b8ed24ca3c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Cart315.FirstPerson::Cart315.FirstPerson.Music
+  _songs:
+  - {fileID: 8300000, guid: 3c57b284ec202c544af9c5cd0fdc1a49, type: 3}
+  - {fileID: 8300000, guid: 55744c9359b3e5d478ebbf4823829d16, type: 3}
+  - {fileID: 8300000, guid: 3603542e87035344abaf4f23a70638bb, type: 3}
+  - {fileID: 8300000, guid: a72bcd319c103b04c9ea894b820e3e01, type: 3}
+  - {fileID: 8300000, guid: 68a98b865e3890b4097944efa3879788, type: 3}
+  _musicVolume: 1
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -26493,3 +26676,4 @@ SceneRoots:
   - {fileID: 1930835867}
   - {fileID: 116979748}
   - {fileID: 928695646}
+  - {fileID: 1918897540}

@@ -119,12 +119,29 @@ namespace Cart315.FirstPerson.Editor
             settings.FindProperty("_mouseSensitivity").floatValue = 0.1f;
             settings.ApplyModifiedPropertiesWithoutUndo();
             player.AddComponent<FPSprinting>();
-            player.AddComponent<FPJumping>();
+            var jumping = player.AddComponent<FPJumping>();
             player.AddComponent<FPHeadBobbing>();
-            var audio = player.AddComponent<AudioSource>();
-            audio.playOnAwake = false;
-            audio.spatialBlend = 0;
-            player.AddComponent<FPFootsteps>();
+            var jumpAudio = player.GetComponent<AudioSource>();
+            jumpAudio.clip = AssetDatabase.LoadAssetAtPath<AudioClip>(Root + "/Sounds/Player/jump.wav");
+            jumpAudio.playOnAwake = false;
+            jumpAudio.loop = false;
+            jumpAudio.spatialBlend = 0;
+            var landingAudio = player.AddComponent<AudioSource>();
+            landingAudio.clip = AssetDatabase.LoadAssetAtPath<AudioClip>(Root + "/Sounds/Player/landing.wav");
+            landingAudio.playOnAwake = false;
+            landingAudio.loop = false;
+            landingAudio.spatialBlend = 0;
+            var jumpingSettings = new SerializedObject(jumping);
+            jumpingSettings.FindProperty("_jumpAudioSource").objectReferenceValue = jumpAudio;
+            jumpingSettings.FindProperty("_landingAudioSource").objectReferenceValue = landingAudio;
+            jumpingSettings.ApplyModifiedPropertiesWithoutUndo();
+            var footsteps = player.AddComponent<FPFootsteps>();
+            var footstepSettings = new SerializedObject(footsteps);
+            footstepSettings.FindProperty("_leftFootstep").objectReferenceValue =
+                AssetDatabase.LoadAssetAtPath<AudioClip>(Root + "/Sounds/Player/LeftFootStep.wav");
+            footstepSettings.FindProperty("_rightFootstep").objectReferenceValue =
+                AssetDatabase.LoadAssetAtPath<AudioClip>(Root + "/Sounds/Player/RightFootStep.wav");
+            footstepSettings.ApplyModifiedPropertiesWithoutUndo();
             player.SetActive(true);
             PrefabUtility.SaveAsPrefabAsset(player, PrefabPath);
             UnityEngine.Object.DestroyImmediate(player);

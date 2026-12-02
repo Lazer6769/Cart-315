@@ -185,6 +185,7 @@ GameObject:
   - component: {fileID: 3837351831601788211}
   - component: {fileID: 5856394514190234186}
   - component: {fileID: 2269117464549292467}
+  - component: {fileID: 7462390183429756731}
   - component: {fileID: 522398293480352643}
   m_Layer: 2
   m_Name: CART315 First Person
@@ -298,6 +299,8 @@ MonoBehaviour:
   _jumpHeight: 1
   _jumpBufferTime: 0.15
   _jumpGroundGraceTime: 0.2
+  _jumpAudioSource: {fileID: 2269117464549292467}
+  _landingAudioSource: {fileID: 7462390183429756731}
 --- !u!114 &5856394514190234186
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -323,7 +326,104 @@ AudioSource:
   m_Enabled: 1
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
-  m_audioClip: {fileID: 0}
+  m_audioClip: {fileID: 8300000, guid: 31bc99f081a85da4f9277f9de16cfe0d, type: 3}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 0
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+--- !u!82 &7462390183429756731
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1656500101664370645}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 8300000, guid: fd99fae83a0af5144b47d4631f8f64e5, type: 3}
   m_Resource: {fileID: 0}
   m_PlayOnAwake: 0
   m_Volume: 1
@@ -422,6 +522,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 88f9adbbe87aee74d9d3446986bea313, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Cart315.FirstPerson::Cart315.FirstPerson.FPFootsteps
-  _sounds: []
+  _leftFootstep: {fileID: 8300000, guid: 4620d8b306dd7c441ae4e83b14acae44, type: 3}
+  _rightFootstep: {fileID: 8300000, guid: 0353fe3dd0e64774d8c88a0bd8f1f4e2, type: 3}
   _stepDistance: 1.8
-  _volume: 0.35
+  _volume: 0.42

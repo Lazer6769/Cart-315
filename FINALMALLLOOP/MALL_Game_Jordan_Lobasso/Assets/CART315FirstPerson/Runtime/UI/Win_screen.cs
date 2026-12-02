@@ -1,16 +1,33 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.SceneManagement;
+#if UNITY_EDITOR
+using UnityEditor.SceneManagement;
+#endif
 
 namespace Cart315.FirstPerson
 {
     [DisallowMultipleComponent]
     public class Win_screen : MonoBehaviour
     {
+        private const float ReturnToMenuDelaySeconds = 20f;
+
+        [SerializeField] private AudioClip _winSound;
+
         private GameObject _canvasObject;
         private GameObject _victoryOverlay;
+        private AudioSource _winAudioSource;
 
         private void Awake()
         {
+            _winAudioSource = gameObject.AddComponent<AudioSource>();
+            _winAudioSource.playOnAwake = false;
+            _winAudioSource.spatialBlend = 0f;
+            _winAudioSource.ignoreListenerPause = true;
+            if (_winSound == null)
+                Debug.LogError("Assign the sound to play when the player wins.", this);
+
             Font font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
             if (font == null)
             {
@@ -42,7 +59,7 @@ namespace Cart315.FirstPerson
             overlayRect.offsetMax = Vector2.zero;
 
             Image overlayImage = _victoryOverlay.GetComponent<Image>();
-            overlayImage.color = new Color(0f, 0f, 0f, 0.75f);
+            overlayImage.color = Color.black;
 
             GameObject messageObject = new GameObject("Victory Message", typeof(RectTransform), typeof(Text));
             messageObject.transform.SetParent(_victoryOverlay.transform, false);
@@ -67,8 +84,6 @@ namespace Cart315.FirstPerson
         private void OnEnable()
         {
             Stain_system.OnGameWon += ShowVictoryOverlay;
-            if (Stain_system.CanEscape)
-                ShowVictoryOverlay();
         }
 
         private void OnDisable()
@@ -91,7 +106,39 @@ namespace Cart315.FirstPerson
                 return;
 
             _victoryOverlay.SetActive(true);
+            if (_winSound != null)
+                _winAudioSource.PlayOneShot(_winSound);
             Time.timeScale = 0f;
+            StartCoroutine(ReturnToMainMenu());
+        }
+
+        private IEnumerator ReturnToMainMenu()
+        {
+            yield return new WaitForSecondsRealtime(ReturnToMenuDelaySeconds);
+
+            Stain_system.ResetProgress();
+            _victoryOverlay.SetActive(false);
+            Time.timeScale = 1f;
+            MainMenu.ShowMainMenu();
+
+            Scene activeScene = SceneManager.GetActiveScene();
+            if (activeScene.buildIndex >= 0)
+            {
+                SceneManager.LoadScene(activeScene.buildIndex);
+                yield break;
+            }
+
+#if UNITY_EDITOR
+            if (!string.IsNullOrEmpty(activeScene.path))
+            {
+                EditorSceneManager.LoadSceneInPlayMode(
+                    activeScene.path,
+                    new LoadSceneParameters(LoadSceneMode.Single));
+                yield break;
+            }
+#endif
+
+            Debug.LogError($"Cannot reload the active scene '{activeScene.name}' because it is not in Build Settings.", this);
         }
     }
 }
