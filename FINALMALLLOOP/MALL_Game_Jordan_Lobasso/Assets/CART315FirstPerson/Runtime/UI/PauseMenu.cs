@@ -79,8 +79,9 @@ namespace Cart315.FirstPerson
                 const string instructions =
                     "Move: W A S D    Look: Mouse\nSprint: Left Shift    Jump: Space\nInteract with stains: F\n\n" +
                     "Clean all 20 stains to escape.\nUncleaned stains worsen every 15 seconds:\n\n" +
-                    "Play music by pressing the left mouse button\nStop music by pressing the right mouse button again\n" +
-                    "Press Q or E to change the music track\nPress Z or C to change the music volume";
+                    "Play music by pressing the left mouse button\nStop music by pressing the right mouse button\n" +
+                    "Press Q or E to change the music track\nPress Z or C to change the music volume\n\n" + 
+                    "Get 20 stains cleaned before the clock hits 6:00 AM, you do not want to know what happens when you don't get 20 stains cleaned before 6:00 AM\n\n";
                 Rect instructionsRect = new Rect(
                     Screen.width * 0.1f,
                     Screen.height * 0.27f,
