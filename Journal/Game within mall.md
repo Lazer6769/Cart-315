@@ -158,3 +158,11 @@ currently adding the mechanics that I said so far everything is working properly
 - No Git commits were made.
 - A temporary mop asset-ID diagnostic script/log was used while fixing the mop prefab reference; the mop feature itself was later undone.
 - One detail: a blocked exit resets progress and clock; the current code path does not itself play a sound on that exit attempt. The failed-reset sound is assigned to the 6:00 AM timeout path, while the respawn sound is used for other reset requests.
+
+
+# Updated Lore 
+
+You are a janitor working a night shift at a failing mall, on this particular night though, it seems like some force won't let you out of the mall unless you finish cleaning the mall 
+any time you clean the wrong stain, try to leave the mall, or unable to finish the task, you get looped right back to the entrance of the mall and everything feels as if the night just restarted 
+your goal clean the required stains and exit this mall so you can go home and be done with this looping nonsense 
+clean the stains before 6:00 AM and you are out of there (From What I Heard)
